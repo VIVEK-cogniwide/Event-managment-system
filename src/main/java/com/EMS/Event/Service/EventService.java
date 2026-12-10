@@ -6,6 +6,7 @@ import com.EMS.Event.Repository.EventRepository;
 import com.EMS.Event.Repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 
@@ -38,6 +39,7 @@ public class EventService {
     }
 
 
+    @Transactional
     public Event registerUserForEvent(Long eventId, Long userId) {
 
         Event event = getEventByEventId(eventId);

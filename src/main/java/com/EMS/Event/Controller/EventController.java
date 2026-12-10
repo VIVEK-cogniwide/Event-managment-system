@@ -7,13 +7,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.lang.String;
 import java.util.Date;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
 public class EventController {
 
 
@@ -61,13 +61,15 @@ public class EventController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Event> registerUserForEvent(@RequestBody RegistrationRequest request) {
-
+    public ResponseEntity<Event> registerUserForEvent(
+            @RequestBody RegistrationRequest request,
+            @AuthenticationPrincipal Long userId
+    ) {
         try {
-            Event updatedEvent = eventService.registerUserForEvent(request.getEventId(), request.getUserId());
-            return ResponseEntity.ok(updatedEvent);
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+            Event updatedEvent = eventService.registerUserForEvent(request.getEventId(), userId);
+            return updatedEvent == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updatedEvent);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
     }
 
@@ -76,10 +78,6 @@ public class EventController {
     public static class RegistrationRequest {
         // Getters and setters
         private Long eventId;
-        private Long userId;
-        private String password;
-
-
     }
 
 }

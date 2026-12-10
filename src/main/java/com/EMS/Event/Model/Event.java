@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import org.jetbrains.annotations.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.Date;
 
@@ -34,7 +35,13 @@ public class Event {
 
     private String description;
 
-    @OneToMany(mappedBy = "events")
+    @JsonIgnore
+    @ManyToMany
+    @JoinTable(
+            name = "user_events",
+            joinColumns = @JoinColumn(name = "event_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
 
     private Set<User> registeredUsers = new HashSet<>();
 
