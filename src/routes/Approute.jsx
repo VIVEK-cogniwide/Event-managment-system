@@ -8,6 +8,7 @@ import Contacts from "../pages/Contacts";
 import Upcoming from '../pages/Upcoming';
 
 import LoginModals from '../pages/LoginModals';
+import { AuthProvider } from "../auth/AuthContext";
 
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
   return (
    
     <BrowserRouter>
+      <AuthProvider>
             <Routes>  
             <Route path="/" element={<Home/>}/>
             <Route path="/events" element={<Events/>}/>
@@ -24,6 +26,7 @@ function App() {
             <Route path="/upcoming" element={<Upcoming/>}/>
             <Route path="/loginmodal" element={<LoginModals/>}/>
            </Routes>
+      </AuthProvider>
     </BrowserRouter>       
   );
 }

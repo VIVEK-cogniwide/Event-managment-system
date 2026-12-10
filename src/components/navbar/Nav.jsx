@@ -1,65 +1,75 @@
-import React from "react";
-import { useNavigate } from 'react-router-dom';
-import { NavLink } from 'react-router-dom';
+import React, { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import { MdHub } from "react-icons/md";
+import { useAuth } from "../../auth/AuthContext";
 import "../navbar/Nav.css";
 
 const Nav = () => {
+  const { user, loading, sessionError, logout } = useAuth();
+  const [logoutError, setLogoutError] = useState("");
+  const navigate = useNavigate();
 
-    const navigate = useNavigate(); // Hook for navigation
-
-  const handleSignInClick = () => {
-    navigate('/Upcoming'); // Navigate to the sign-in page
+  const handleLogout = async () => {
+    setLogoutError("");
+    try {
+      await logout();
+      navigate("/");
+    } catch (error) {
+      setLogoutError("You were signed out on this device, but the server could not revoke the refresh session.");
+      console.error("Could not revoke the refresh session:", error);
+    }
   };
-  const loginclick = () => {
-    navigate('/loginmodal');
-  }
 
-  
+  return (
+    <header className="navbar">
+      <div className="navbar-container">
+        <NavLink className="navbar-brand" to="/" aria-label="Event Hub home">
+          <MdHub aria-hidden="true" />
+          <span>Event <strong>Hub</strong></span>
+        </NavLink>
 
-    return(
-        <nav className="navbar">
-        <div className="navbar-container">
-           
-                <p><b>Event  <MdHub />  Hub</b></p>
-                
-                <ul className="nav-menu">
-            
-            
+        <nav aria-label="Main navigation">
+          <ul className="nav-menu">
+            <li className="nav-item">
+              <NavLink to="/" end className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Home</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/events" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Events</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/pricing" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Pricing</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/contact" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Contact</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/upcoming" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Upcoming</NavLink>
+            </li>
+            {!loading && (
+              user ? (
+                <>
+                  <li className="nav-item nav-user" title={user.email}>
+                    <span className="nav-user-avatar" aria-hidden="true">
+                      {(user.firstname || user.email || "U").charAt(0).toUpperCase()}
+                    </span>
+                    <span className="nav-user-name">{user.firstname || user.email}</span>
+                  </li>
+                  <li className="nav-item">
+                    <button className="nav-action nav-action-secondary" type="button" onClick={handleLogout}>Sign out</button>
+                  </li>
+                </>
+              ) : (
                 <li className="nav-item">
-                    <NavLink to="/" exact activeClassName="active">
-                        Home
-                    </NavLink>
+                  <NavLink className="nav-action" to="/loginmodal">Sign in</NavLink>
                 </li>
-                <li className="nav-item">
-                    <NavLink to="/events" activeClassName="active">
-                        Events
-                    </NavLink>
-                </li>
-                <li className="nav-item">
-                    <NavLink to="/pricing" activeClassName="active">
-                        Pricing
-                    </NavLink>
-                </li>
-                <li className="nav-item">
-                    <NavLink to="/contact" activeClassName="active">
-                        Contact
-                    </NavLink>
-                </li>
-                <li className="nav-item">
-                        <button className="upgrade-btn" onClick={loginclick}>
-                            Login
-                        </button>
-                    </li>
-                <li className="nav-item">
-                        <button className="upgrade-btn"onClick={handleSignInClick}>
-                            Upcoming
-                        </button>
-                    </li>
-            </ul>
-        </div>
-    </nav>
+              )
+            )}
+          </ul>
+        </nav>
+      </div>
+      {(logoutError || sessionError) && <p className="nav-error" role="alert">{logoutError || sessionError}</p>}
+    </header>
+  );
+};
 
-    );
-}
 export default Nav;

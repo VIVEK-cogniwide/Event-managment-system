@@ -3,6 +3,7 @@ import { useState } from "react";
 import event from "../../assets/undraw_events_re_98ue.svg";
 import { FaArrowCircleRight } from "react-icons/fa";
 import axios from "axios";
+import apiBaseUrl from "../../api/apiBaseUrl";
 import "../event/Event.css";
 
 const Event = () => {
@@ -34,7 +35,7 @@ const Event = () => {
     
    
   
-    axios.post('http://localhost:8080/events-register', formData, {
+    axios.post(`${apiBaseUrl}/events-register`, formData, {
       headers: {
         'Content-Type': 'application/json'
       }

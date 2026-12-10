@@ -1,6 +1,7 @@
 import axios from "axios";
+import apiBaseUrl from "./apiBaseUrl";
 
 const Request = axios.create({
-    baseURL: "http://localhost:8080/events",
+    baseURL: `${apiBaseUrl}/events`,
 });
 export default Request;
