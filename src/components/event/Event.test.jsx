@@ -23,6 +23,9 @@ test("submits event details as JSON", async () => {
   fireEvent.change(screen.getByLabelText(/date/i), {
     target: { value: "2027-01-19" },
   });
+  fireEvent.change(screen.getByLabelText(/time/i), {
+    target: { value: "18:45" },
+  });
   fireEvent.change(screen.getByLabelText(/location/i), {
     target: { value: "Main Hall" },
   });
@@ -35,6 +38,7 @@ test("submits event details as JSON", async () => {
         eventName: "Community meetup",
         description: "An evening to meet the community.",
         eventDate: "2027-01-19",
+        eventTime: "18:45",
         location: "Main Hall",
       }
     );

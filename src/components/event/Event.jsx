@@ -4,6 +4,7 @@ import {
   FaArrowRight,
   FaCalendarAlt,
   FaCheckCircle,
+  FaClock,
   FaMapMarkerAlt,
 } from "react-icons/fa";
 import apiBaseUrl from "../../api/apiBaseUrl";
@@ -14,6 +15,7 @@ const initialEventData = {
   eventName: "",
   description: "",
   eventDate: "",
+  eventTime: "",
   location: "",
 };
 
@@ -152,23 +154,41 @@ const Event = () => {
               </div>
 
               <div className="event-field">
-                <label htmlFor="event-location">
-                  Location <span aria-hidden="true">*</span>
+                <label htmlFor="event-time">
+                  Time <span aria-hidden="true">*</span>
                 </label>
                 <div className="event-input-with-icon">
-                  <FaMapMarkerAlt aria-hidden="true" />
+                  <FaClock aria-hidden="true" />
                   <input
                     className="event-input"
-                    id="event-location"
-                    type="text"
-                    name="location"
-                    placeholder="City or venue"
-                    value={eventData.location}
+                    id="event-time"
+                    type="time"
+                    name="eventTime"
+                    value={eventData.eventTime}
                     onChange={handleChange}
-                    autoComplete="off"
                     required
                   />
                 </div>
+              </div>
+            </div>
+
+            <div className="event-field">
+              <label htmlFor="event-location">
+                Location <span aria-hidden="true">*</span>
+              </label>
+              <div className="event-input-with-icon">
+                <FaMapMarkerAlt aria-hidden="true" />
+                <input
+                  className="event-input"
+                  id="event-location"
+                  type="text"
+                  name="location"
+                  placeholder="City or venue"
+                  value={eventData.location}
+                  onChange={handleChange}
+                  autoComplete="off"
+                  required
+                />
               </div>
             </div>
 
