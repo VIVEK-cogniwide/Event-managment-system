@@ -1,106 +1,205 @@
-import React from "react";
 import { useState } from "react";
-import event from "../../assets/undraw_events_re_98ue.svg";
-import { FaArrowCircleRight } from "react-icons/fa";
 import axios from "axios";
+import {
+  FaArrowRight,
+  FaCalendarAlt,
+  FaCheckCircle,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
 import apiBaseUrl from "../../api/apiBaseUrl";
-import "../event/Event.css";
+import eventIllustration from "../../assets/undraw_events_re_98ue.svg";
+import "./Event.css";
+
+const initialEventData = {
+  eventName: "",
+  description: "",
+  eventDate: "",
+  location: "",
+};
 
 const Event = () => {
-  const [eventData, setEventData] = useState({
-    eventName: "",
-    description: "",
-    eventDate: "",
-    location: "",
-    
+  const [eventData, setEventData] = useState(initialEventData);
+  const [submitState, setSubmitState] = useState({
+    status: "idle",
+    message: "",
   });
 
-  const handleChange = (e) => {
-    setEventData({
-      ...eventData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = ({ target: { name, value } }) => {
+    setEventData((currentData) => ({
+      ...currentData,
+      [name]: value,
+    }));
   };
 
-  
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    var formData = new FormData();
-    formData.append("title", eventData.eventName);
-    formData.append("description", eventData.description);
-    formData.append("date", eventData.eventDate);
-    formData.append("location", eventData.location);
-    
-    
-   
-  
-    axios.post(`${apiBaseUrl}/events-register`, formData, {
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    })
-    .then(response => {
-      console.log('Event created:', response.data);
-      // Handle success
-    })
-    .catch(error => {
-      console.error('Error creating event:', error);
-      // Handle error
-    });
+    setSubmitState({ status: "submitting", message: "" });
 
-      
-
-      
-
+    try {
+      await axios.post(`${apiBaseUrl}/events-register`, eventData);
+      setEventData(initialEventData);
+      setSubmitState({
+        status: "success",
+        message: "Your event has been created successfully.",
+      });
+    } catch (error) {
+      console.error("Error creating event:", error);
+      setSubmitState({
+        status: "error",
+        message: "We couldn't create your event. Please try again.",
+      });
+    }
   };
 
   return (
-    <div className="contain">
-       <h2 className="head"><img src={event} alt=""/><br></br><b>Lets create an Event<br></br><FaArrowCircleRight /></b></h2>
-      <div className="form-container">
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>Title:</label>
-            <input
-              type="text"
-              name="title"
-              value={eventData.title}
-              onChange={handleChange}
+    <main className="event-page">
+      <div className="event-layout">
+        <section className="event-intro" aria-labelledby="event-page-title">
+          <p className="event-eyebrow">
+            <span className="event-eyebrow-dot" />
+            Make something memorable
+          </p>
+          <h1 id="event-page-title">
+            Bring people
+            <span> together.</span>
+          </h1>
+          <p className="event-intro-copy">
+            Every great gathering starts with an idea. Add the details and
+            invite your community to be part of it.
+          </p>
+          <div className="event-illustration-wrap">
+            <img
+              className="event-illustration"
+              src={eventIllustration}
+              alt=""
+              aria-hidden="true"
             />
+            <div className="event-illustration-note">
+              <span className="event-note-icon">
+                <FaCheckCircle aria-hidden="true" />
+              </span>
+              <span>
+                <strong>Your next great event</strong>
+                <small>Starts with a few details</small>
+              </span>
+            </div>
           </div>
-          <div className="form-group">
-            <label>Description:</label>
-            <textarea
-              name="description"
-              value={eventData.description}
-              onChange={handleChange}
-            />
+        </section>
+
+        <section className="event-form-card" aria-labelledby="event-form-title">
+          <div className="event-form-heading">
+            <div>
+              <p className="event-form-kicker">CREATE AN EVENT</p>
+              <h2 id="event-form-title">Event details</h2>
+              <p>Tell everyone what you’re planning.</p>
+            </div>
+            <span className="event-form-step">01 / 01</span>
           </div>
-          <div className="form-group">
-            <label>Date:</label>
-            <input
-              type="date"
-              name="date"
-              value={eventData.date}
-              onChange={handleChange}
-            />
-          </div>
-          <div className="form-group">
-            <label>Location:</label>
-            <input
-              type="text"
-              name="location"
-              value={eventData.location}
-              onChange={handleChange}
-            />
-          </div>
-          
-          
-          <button type="submit">Create Event</button>
-        </form>
+
+          <form className="event-form" onSubmit={handleSubmit}>
+            <div className="event-field">
+              <label htmlFor="event-name">
+                Event name <span aria-hidden="true">*</span>
+              </label>
+              <input
+                className="event-input"
+                id="event-name"
+                type="text"
+                name="eventName"
+                placeholder="e.g. Summer rooftop social"
+                value={eventData.eventName}
+                onChange={handleChange}
+                maxLength={100}
+                autoComplete="off"
+                required
+              />
+            </div>
+
+            <div className="event-field">
+              <label htmlFor="event-description">Description</label>
+              <textarea
+                className="event-input event-textarea"
+                id="event-description"
+                name="description"
+                placeholder="What should guests know about your event?"
+                value={eventData.description}
+                onChange={handleChange}
+                rows={4}
+                maxLength={600}
+              />
+              <span className="event-character-count">
+                {eventData.description.length}/600
+              </span>
+            </div>
+
+            <div className="event-field-row">
+              <div className="event-field">
+                <label htmlFor="event-date">
+                  Date <span aria-hidden="true">*</span>
+                </label>
+                <div className="event-input-with-icon">
+                  <FaCalendarAlt aria-hidden="true" />
+                  <input
+                    className="event-input"
+                    id="event-date"
+                    type="date"
+                    name="eventDate"
+                    value={eventData.eventDate}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="event-field">
+                <label htmlFor="event-location">
+                  Location <span aria-hidden="true">*</span>
+                </label>
+                <div className="event-input-with-icon">
+                  <FaMapMarkerAlt aria-hidden="true" />
+                  <input
+                    className="event-input"
+                    id="event-location"
+                    type="text"
+                    name="location"
+                    placeholder="City or venue"
+                    value={eventData.location}
+                    onChange={handleChange}
+                    autoComplete="off"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            {submitState.message && (
+              <p
+                className={`event-feedback event-feedback-${submitState.status}`}
+                role={submitState.status === "error" ? "alert" : "status"}
+              >
+                {submitState.message}
+              </p>
+            )}
+
+            <button
+              className="event-submit"
+              type="submit"
+              disabled={submitState.status === "submitting"}
+            >
+              {submitState.status === "submitting"
+                ? "Creating event..."
+                : "Create event"}
+              {submitState.status !== "submitting" && (
+                <FaArrowRight aria-hidden="true" />
+              )}
+            </button>
+            <p className="event-form-footnote">
+              Fields marked <span aria-hidden="true">*</span> are required.
+            </p>
+          </form>
+        </section>
       </div>
-    </div>
+    </main>
   );
 };
 
