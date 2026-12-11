@@ -8,6 +8,11 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+
+
     environment {
         REPOSITORY_URL = 'https://github.com/VIVEK-cogniwide/Event-managment-system.git'
         IMAGE_REPOSITORY = 'vivek836/ems'
@@ -114,9 +119,6 @@ pipeline {
                             echo "Expected Kubernetes context docker-desktop; found $context" >&2
                             exit 1
                         fi
-
-                        kubectl get namespace "$NAMESPACE" >/dev/null 2>&1 ||
-                            kubectl create namespace "$NAMESPACE"
 
                         kubectl get secret ems-auth my-postgres-postgresql \
                             --namespace "$NAMESPACE" >/dev/null
