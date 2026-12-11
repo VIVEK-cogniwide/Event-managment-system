@@ -45,6 +45,7 @@ public class EventController {
         if (event != null) {
             event.setEventName(eventDetails.getEventName());
             event.setEventDate(eventDetails.getEventDate());
+            event.setEventTime(eventDetails.getEventTime());
             event.setLocation(eventDetails.getLocation());
             event.setDescription(eventDetails.getDescription());
             Event updatedEvent = eventService.saveEvent(event);

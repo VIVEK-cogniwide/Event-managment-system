@@ -9,6 +9,7 @@ import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import java.time.LocalTime;
 import java.util.Date;
 
 import java.util.HashSet;
@@ -30,6 +31,8 @@ public class Event {
     private String eventName;
 
     private Date eventDate;
+
+    private LocalTime eventTime;
 
     private String location;
 

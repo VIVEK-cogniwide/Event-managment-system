@@ -7,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.transaction.annotation.Transactional;
 import jakarta.servlet.http.Cookie;
 
 import java.util.UUID;
@@ -30,6 +31,18 @@ class EventApplicationTests {
 	void eventBrowsingRemainsPublic() throws Exception {
 		mockMvc.perform(get("/events-get"))
 				.andExpect(status().isOk());
+	}
+
+	@Test
+	@Transactional
+	void eventCreationPersistsEventTime() throws Exception {
+		mockMvc.perform(post("/events-register")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{"eventName":"Test event","eventDate":"2027-01-19T00:00:00.000Z","eventTime":"18:45:00","location":"Main Hall","description":"An evening meetup"}
+								"""))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.eventTime").value("18:45:00"));
 	}
 
 	@Test
