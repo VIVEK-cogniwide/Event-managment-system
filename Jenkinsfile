@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'macos'
+    }
 
     options {
         skipDefaultCheckout(true)
