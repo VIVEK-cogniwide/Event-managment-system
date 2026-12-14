@@ -1,210 +1,107 @@
-import React from "react";
-
-import underline from "../../assets/underline.jpeg";
-
+import React, { useState } from "react";
 import "../rate/Rate.css";
 
-import notsure from "../../assets/notsure.png";
+const plans = [
+  {
+    name: "Starter",
+    description: "For individuals and small gatherings",
+    monthly: 0,
+    yearly: 0,
+    features: ["1 active event", "Up to 50 guests", "Event dashboard", "Email support"],
+  },
+  {
+    name: "Professional",
+    description: "For teams planning growing events",
+    monthly: 14,
+    yearly: 11,
+    popular: true,
+    features: ["Unlimited events", "Up to 500 guests", "Custom branding", "Guest analytics", "Priority support"],
+  },
+  {
+    name: "Business",
+    description: "For organizations and large teams",
+    monthly: 29,
+    yearly: 23,
+    features: ["Everything in Professional", "Unlimited guests", "Team collaboration", "Advanced reports", "Dedicated support"],
+  },
+];
 
-
+const CheckIcon = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4l3.3 3.3 7.3-7.3a1 1 0 011.4 0z" />
+  </svg>
+);
 
 const Rate = () => {
+  const [billing, setBilling] = useState("yearly");
+
   return (
-    <div className="container-1">
-      <h2 className="header">
-        Our Pricing<br></br>
-        <img src={underline} alt="" />
-      </h2>
-      <div className="container-fluid">
-        <div className="card-2">
-          <div className="header-2">
-            <span className="title-2">FREE</span>
-            <span className="price-2">For small teams</span>
-            <span className="price-2">$ 0/-</span>
-          </div>
+    <main className="pricing-page">
+      <section className="pricing-hero">
+        <span className="pricing-eyebrow">Simple, transparent pricing</span>
+        <h1>Choose a plan that fits your event</h1>
+        <p>Start free, then upgrade whenever you need more tools and capacity.</p>
 
-          <ul className="lists-2">
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>More team members</span>
-            </li>
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span> Android and iOS Widgets</span>
-            </li>
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>Upgraded calender</span>
-            </li>
-          </ul>
-          <button type="button" class="action">
-            Get Started
+        <div className="billing-toggle" role="group" aria-label="Billing period">
+          <button
+            type="button"
+            className={billing === "monthly" ? "active" : ""}
+            onClick={() => setBilling("monthly")}
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            className={billing === "yearly" ? "active" : ""}
+            onClick={() => setBilling("yearly")}
+          >
+            Yearly <span>Save 20%</span>
           </button>
         </div>
-        {/* card-2 */}
-        <div className="card-2">
-          <div className="header-2">
-            <span className="title-2">PRO</span>
-            <span className="price-2">For big teams</span>
-            <span className="price-2">$ 14/-</span>
-          </div>
 
-          <ul className="lists-2">
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>100+ boards</span>
-            </li>
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>Task alarm</span>
-            </li>
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>Guest view</span>
-            </li>
-          </ul>
-          <button type="button" className="action">
-            Get Started
-          </button>
+        <div className="pricing-grid">
+          {plans.map((plan) => {
+            const price = billing === "yearly" ? plan.yearly : plan.monthly;
+            return (
+              <article className={`pricing-card${plan.popular ? " featured" : ""}`} key={plan.name}>
+                {plan.popular && <div className="popular-badge">Most popular</div>}
+                <div className="plan-heading">
+                  <h2>{plan.name}</h2>
+                  <p>{plan.description}</p>
+                </div>
+                <div className="plan-price">
+                  <span className="currency">$</span>
+                  <strong>{price}</strong>
+                  <span className="period">/month</span>
+                </div>
+                <p className="billing-note">
+                  {price === 0 ? "Free forever" : billing === "yearly" ? "Billed annually" : "Billed monthly"}
+                </p>
+                <button type="button" className="plan-action">
+                  {plan.name === "Starter" ? "Get started free" : "Choose " + plan.name}
+                </button>
+                <div className="plan-divider" />
+                <h3>What's included</h3>
+                <ul className="plan-features">
+                  {plan.features.map((feature) => (
+                    <li key={feature}><CheckIcon /><span>{feature}</span></li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
-        {/* card-3 */}
-        <div className="card-2">
-          <div className="header-2">
-            <span className="title-2">BUSINESS</span>
-            <span className="price-2">For companies only</span>
-            <span className="price-2">$ 19/-</span>
-          </div>
+      </section>
 
-          <ul className="lists-2">
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>Conference calls</span>
-            </li>
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>Work analysis</span>
-            </li>
-            <li className="list-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                  clip-rule="evenodd"
-                ></path>
-              </svg>
-              <span>Enterprise security</span>
-            </li>
-          </ul>
-          <button type="button" class="action">
-            Get Started
-          </button>
+      <section className="pricing-contact">
+        <div>
+          <span>Need a custom setup?</span>
+          <h2>Let’s plan something remarkable</h2>
+          <p>Talk to our event specialists and build a plan around your goals.</p>
         </div>
-      </div>
-      <div className="sure">
-        <div className="sure-text">
-          <h1>
-            <b>Not Sure Which Plan is Right for You?</b>
-          </h1>
-          <p>
-            <i>
-              <b>
-                Contact our sales team to discuss your needs and find the
-                perfect plan for your events. <br></br>We’re here to help you
-                make every event a success!
-              </b>
-            </i>
-          </p>
-        </div>
-        <div className="sure-image">
-          <img src={notsure} alt="" />
-        </div>
-      </div>
-      
-    </div>
+        <button type="button">Contact sales</button>
+      </section>
+    </main>
   );
 };
 
