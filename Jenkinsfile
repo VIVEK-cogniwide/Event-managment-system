@@ -94,12 +94,29 @@ pipeline {
                         -t "$IMAGE_REPOSITORY:$FRONTEND_TAG" \
                         -f frontend/Event-managment-system/Dockerfile frontend/Event-managment-system
                     docker push "$IMAGE_REPOSITORY:$FRONTEND_TAG"
+                    docker image rm "$IMAGE_REPOSITORY:$FRONTEND_TAG"
 
                     docker build --pull \
                         -t "$IMAGE_REPOSITORY:$BACKEND_TAG" \
                         -f backend/Event-managment-system/Dockerfile backend/Event-managment-system
                     docker push "$IMAGE_REPOSITORY:$BACKEND_TAG"
+                    docker image rm "$IMAGE_REPOSITORY:$BACKEND_TAG"
                 '''
+            }
+            post {
+                always {
+                    sh '''
+                        set -eu
+                        for image_tag in "${FRONTEND_TAG:-}" "${BACKEND_TAG:-}"; do
+                            [ -n "$image_tag" ] || continue
+                            image_ref="$IMAGE_REPOSITORY:$image_tag"
+                            image_id="$(docker image ls -q "$image_ref")"
+                            if [ -n "$image_id" ]; then
+                                docker image rm "$image_ref"
+                            fi
+                        done
+                    '''
+                }
             }
         }
 
